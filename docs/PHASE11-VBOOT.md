@@ -76,7 +76,7 @@ coreboot/vboot's **own test data**, not only against its documentation:
 partition, and the verifier parses it, verifies its keyblock against
 `kernel_subkey.vbpubk`, verifies its preamble and body, and reads back its
 command line (`hi there`). Four of the field offsets in this module were wrong
-until that test disagreed with them — see `docs/REPORT-PHASE11.md`.
+until the format tests disagreed with them; the current format contract is documented here.
 
 ---
 

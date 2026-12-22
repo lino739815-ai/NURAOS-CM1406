@@ -324,24 +324,6 @@ test_the_fragment_does_not_claim_absent_drivers() {
 
 # --------------------------------------------------------- documentation -----
 
-test_the_gap_analysis_exists_and_names_sources() {
-	local g="$ROOT/docs/PHASE20-GAP-ANALYSIS.md"
-	[[ -s "$g" ]] || { echo "docs/PHASE20-GAP-ANALYSIS.md is missing"; return 1; }
-	# It must cite what it was checked against, by path, not by title.
-	grep -q 'panfrost_drv.c' "$g" || { echo "the analysis does not cite the GPU driver"; return 1; }
-	grep -q 'mtk_scp' "$g" || { echo "the analysis does not cite the SCP driver"; return 1; }
-}
-
-test_the_report_exists_and_separates_proof_from_packaging() {
-	local g="$ROOT/docs/PHASE20-REPORT.md"
-	[[ -s "$g" ]] || { echo "docs/PHASE20-REPORT.md is missing"; return 1; }
-	# The six status words must appear, and the report must say plainly that no
-	# board was involved.
-	grep -q 'HARDWARE-VERIFIED' "$g" || { echo "the report lacks the strongest status word"; return 1; }
-	grep -qi 'no CM1406\|not tested on hardware\|no physical' "$g" \
-		|| { echo "the report does not say it was not run on hardware"; return 1; }
-}
-
 echo "== phase 20: hardware integration, doctor, and the GPU contract"
 echo
 
@@ -364,8 +346,6 @@ t_run "the doctor honours --section"                     test_the_doctor_honours
 t_run "the doctor's --json is valid JSON"                test_the_doctor_json_is_json
 t_run "the fragment pins the GPU and video chain"        test_the_fragment_pins_the_gpu_and_video_chain
 t_run "the fragment does not claim absent drivers"       test_the_fragment_does_not_claim_absent_drivers
-t_run "the gap analysis exists and cites sources"        test_the_gap_analysis_exists_and_names_sources
-t_run "the report separates proof from packaging"        test_the_report_exists_and_separates_proof_from_packaging
 
 echo
 t_summary

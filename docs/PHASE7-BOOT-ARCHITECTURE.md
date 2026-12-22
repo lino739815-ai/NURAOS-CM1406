@@ -196,7 +196,7 @@ and §5 is about it.
 
 Build a FIT from the phase-5 `Image`
 (`/tmp/kb7/arch/arm64/boot/Image`, 34,351,176 B, magic `ARM\x64` at offset 56,
-`text_offset` 0 — see `docs/REPORT-PHASE6.md` §B) plus our board DTB, sign it,
+`text_offset` 0 — see the current boot compatibility guide) plus our board DTB, sign it,
 and boot it with a postmarketOS rootfs and the pmOS initramfs.
 
 ### 4.2 Why it is not a candidate today
@@ -296,7 +296,7 @@ only when the pending usr-merge is run, which the package describes as future
 > it is the evidence that justified the change. The installer now installs the
 > set under `/lib` through `tarkin_install_kernel_set` in
 > `scripts/lib-modules.sh`, and `tests/test-phase8.sh` holds it there. See
-> `docs/REPORT-PHASE8.md`. The paragraph "Correction, and what it is not" at the
+> the current boot documentation. The paragraph "Correction, and what it is not" at the
 > end of this section was the plan; phase 8 chose the first option it lists.
 
 **What our installer did before phase 8** (`install/install-usb.sh:914-916`):

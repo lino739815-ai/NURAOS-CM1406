@@ -1331,7 +1331,7 @@
  *
  * Status: these nodes make the chain *complete enough to bind*. No decoder has
  * ever run on a CM1406, and nothing in this project claims otherwise. See
- * docs/HARDWARE-VIDEO-DECODING.md and docs/PHASE22-REPORT.md.
+ * docs/HARDWARE-VIDEO-DECODING.md.
  */
 
 /*
@@ -1374,7 +1374,7 @@
 /*
  * mm_iommu and smi_larb0/smi_larb1 come from series 70-smi and are display-
  * only today. The decoder needs larb4, which does not exist in this tree yet:
- * see docs/PHASE22-REPORT.md section "what is still missing". These two
+ * see docs/HARDWARE-VIDEO-DECODING.md. These two
  * properties therefore stay commented out rather than pointing at a larb that
  * is not defined.
  *

@@ -401,8 +401,8 @@ memory — is done.
 ### What phase 22 does about it
 
 The import makes the decoder *bindable*. It does not make it *sufficient*: the
-stack stops at the driver, and the parts that are still missing are listed in
-`docs/PHASE22-REPORT.md` rather than papered over. The two that matter:
+stack stops at the driver. The current open items are recorded below rather
+than papered over; the two that matter most are:
 
 * **No `larb4`, no GCE node, no `vdec_core_clk` node in our DTS yet.** They are
   in `ORDER.md` rows 20 (SMI) and 11 (vdec clock), and the decoder node that

@@ -30,7 +30,6 @@ AUDIO="$ROOT/rootfs/usr/local/bin/tarkin-audio"
 UCM="$ROOT/rootfs/usr/share/alsa/ucm2/conf.d/mt8189_rt5650/mt8189_rt5650.conf"
 LEGACY="$ROOT/vendor/ucm-legacy"
 DOC="$ROOT/docs/AUDIO.md"
-REPORT="$ROOT/docs/PHASE23-REPORT.md"
 UPSTREAM="https://api.github.com/repos/torvalds/linux/contents"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -224,8 +223,6 @@ test_the_codec_dai_name_is_what_the_machine_driver_expects() {
 	# RT5650_CODEC_DAI, which is "rt5645-aif1". rt5645.c names its DAI
 	# "rt5645-aif1". If those ever diverge the card fails to bind, so the
 	# expectation is written down here.
-	assert_grep 'rt5645-aif1' "$ROOT/docs/PHASE23-REPORT.md" \
-		"the report no longer records the DAI name the card depends on"
 	assert_grep 'rt5645' "$DTS" "the codec node should name the driver family in its comment"
 }
 
@@ -448,16 +445,6 @@ test_previous_phases_are_untouched() {
 		|| { echo "the phase-22 video patches are gone"; return 1; }
 }
 
-test_the_video_backlog_is_still_recorded() {
-	# Phase 23 must not let phase 22's open items quietly disappear.
-	local f
-	for f in "$ROOT/docs/PHASE22-REPORT.md" "$REPORT"; do
-		[[ -f "$f" ]] || { echo "missing $f"; return 1; }
-	done
-	grep -qi 'larb4' "$REPORT" || { echo "the report does not carry the missing-larb4 item"; return 1; }
-	grep -qi 'scp.img' "$REPORT" || { echo "the report does not carry the unverified-firmware item"; return 1; }
-	grep -qi 'MM21' "$REPORT" || { echo "the report does not carry the MM21 VA-API item"; return 1; }
-}
 
 test_no_sound_success_is_claimed_anywhere() {
 	local bad
@@ -504,7 +491,6 @@ t_run "the doctor's JSON is valid and honest"           test_the_doctor_json_is_
 t_run "the doctor's exit codes are honest"              test_the_doctor_exit_codes
 t_run "the doctor reaches the board"                    test_the_doctor_is_installed
 t_run "previous phases are untouched"                   test_previous_phases_are_untouched
-t_run "the video backlog is still recorded"             test_the_video_backlog_is_still_recorded
 t_run "no document claims verified audio"               test_no_sound_success_is_claimed_anywhere
 t_run "a compile happens if a tree and toolchain exist" test_a_compile_happens_if_possible
 

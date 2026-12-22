@@ -37,7 +37,6 @@ BTDOC="$ROOT/rootfs/usr/local/bin/tarkin-bluetooth-doctor"
 FWTOOL="$ROOT/rootfs/usr/local/bin/tarkin-firmware"
 DOC="$ROOT/docs/WIRELESS.md"
 NETDOC="$ROOT/docs/NETWORK.md"
-REPORT="$ROOT/docs/PHASE24-REPORT.md"
 
 # strip comments so a string that only appears in prose is not "a reference"
 dts_code() { python3 - "$DTS" <<'PY'
@@ -398,14 +397,6 @@ PY
 	assert_grep 'WIRELESS.md' "$BTDOC" "the Bluetooth doctor does not point at its doc"
 }
 
-test_the_phase22_backlog_is_carried_forward() {
-	# Phase 24 must not quietly mark Phase 22 as solved. The three issues are
-	# still open and the report has to say so.
-	[[ -s "$REPORT" ]] || { echo "docs/PHASE24-REPORT.md is missing"; return 1; }
-	assert_grep 'video_decoder@16000000' "$REPORT" "the missing decoder node is not carried forward"
-	assert_grep 'scp.img' "$REPORT" "the unconfirmed SCP firmware is not carried forward"
-	assert_grep 'libva-v4l2_request' "$REPORT" "the unbuilt VA-API patch is not carried forward"
-}
 
 test_the_earlier_phases_still_pass() {
 	# A Phase 24 change that breaks the audio card or the panel is not a
@@ -456,7 +447,6 @@ t_run "the Wi-Fi doctor does not equate an interface with a link" test_the_wifi_
 t_run "the doctors report off-board without failing" test_the_doctors_report_off_board_without_failing
 t_run "the firmware tool reports the wireless blobs" test_the_firmware_tool_reports_the_wireless_blobs
 t_run "the docs no longer claim a bridge" test_the_docs_no_longer_claim_a_bridge
-t_run "the Phase 22 backlog is carried forward" test_the_phase22_backlog_is_carried_forward
 t_run "the earlier phases still pass" test_the_earlier_phases_still_pass
 
 echo

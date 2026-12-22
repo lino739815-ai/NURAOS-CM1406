@@ -45,7 +45,6 @@ PWRDOC="$ROOT/rootfs/usr/local/bin/tarkin-power-doctor"
 SUSPDOC="$ROOT/rootfs/usr/local/bin/tarkin-suspend-doctor"
 UPOWER="$ROOT/rootfs/etc/init.d/upower"
 DOC="$ROOT/docs/POWER.md"
-REPORT="$ROOT/docs/PHASE25-REPORT.md"
 
 dts_code() { python3 - "$DTS" <<'PY'
 import re, sys
@@ -219,7 +218,7 @@ test_suspend_is_never_advertised_beyond_the_evidence() {
 	# that says the opposite ("no document claims verified suspend"), so it
 	# looks for an assertion, not for the words.
 	local bad
-	bad="$(grep -niE 'suspend (works|is verified|is proven|has been validated)|suspend +verified|validated suspend' "$DOC" "$REPORT" 2>/dev/null \
+	bad="$(grep -niE 'suspend (works|is verified|is proven|has been validated)|suspend +verified|validated suspend' "$DOC" 2>/dev/null \
 		| grep -viE 'no document|never|not |nothing|nor ' || true)"
 	[[ -z "$bad" ]] || { echo "a document asserts suspend works: $bad"; return 1; }
 }
@@ -411,12 +410,6 @@ test_the_backlog_and_earlier_phases_survive() {
 	done
 }
 
-test_the_video_backlog_is_carried_forward() {
-	[[ -s "$REPORT" ]] || { echo "docs/PHASE25-REPORT.md is missing"; return 1; }
-	assert_grep 'video_decoder@16000000' "$REPORT" "the missing decoder node is not carried forward"
-	assert_grep 'scp.img' "$REPORT" "the unconfirmed SCP firmware is not carried forward"
-	assert_grep 'libva-v4l2_request' "$REPORT" "the unbuilt VA-API patch is not carried forward"
-}
 
 echo "== power management (Phase 25, offline)"
 t_run "the battery is where the board puts it"          test_the_battery_is_where_the_board_puts_it
@@ -444,7 +437,6 @@ t_run "the doctors never write anything"                test_the_doctors_never_w
 t_run "the doctors distinguish unknown from missing"    test_the_doctors_distinguish_unknown_from_missing
 t_run "the doctors report off-board without failing"    test_the_doctors_report_off_board_without_failing
 t_run "the backlog and earlier phases survive"          test_the_backlog_and_earlier_phases_survive
-t_run "the video backlog is carried forward"            test_the_video_backlog_is_carried_forward
 
 echo
 t_summary

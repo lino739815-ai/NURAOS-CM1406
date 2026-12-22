@@ -109,15 +109,15 @@ test_metadata_files() {
 test_documentation_set() {
   local f rc=0
   for f in ARCHITECTURE.md HARDWARE.md BOOT.md BUILD.md INSTALL.md TROUBLESHOOTING.md \
-           REFERENCE.md GRAPHICS.md AUDIT.md KERNEL.md NETWORK.md AUDIO.md \
+           REFERENCE.md GRAPHICS.md REFERENCE-PROJECT-AUDIT.md KERNEL.md NETWORK.md AUDIO.md \
            SESSIONS.md KERNEL-MAINLINE.md GPU-PANFROST.md BOOT-SELECTION.md \
-           VS-ARCH.md REPORT-PHASE3.md; do
+           VS-ARCH.md; do
     [[ -s "$ROOT/docs/$f" ]] || { echo "missing docs/$f"; rc=1; }
   done
   # Phase 11's documents, and the reason they exist: the boot format is stated
   # once, in English, and linked from the French entry point.
-  for f in PHASE11-VBOOT.md REPORT-PHASE11.md CHaine-de-demarrage.md \
-           PHASE12-REFERENCE-AUDIT.md PHASE12-ON-DEVICE.md INSTALLATION-SANS-PC.md; do
+  for f in PHASE11-VBOOT.md CHaine-de-demarrage.md \
+           PHASE12-ON-DEVICE.md INSTALLATION-SANS-PC.md; do
     [[ -s "$ROOT/docs/$f" ]] || { echo "missing docs/$f"; rc=1; }
   done
   grep -q 'PHASE11-VBOOT.md' "$ROOT/docs/CHaine-de-demarrage.md" \

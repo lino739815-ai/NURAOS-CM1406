@@ -22,7 +22,7 @@
 #
 # What this cannot test, and does not claim: that a stick built this way boots.
 # The mocks do not sign anything real (see the note at the top of the futility
-# mock), and booting needs a CM1406. See docs/REPORT-PHASE13.md.
+# mock), and booting needs a CM1406. See docs/EMMC_INSTALLATION.md and the installer tests.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

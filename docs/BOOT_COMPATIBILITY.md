@@ -112,9 +112,9 @@ failure. `docs/HARDWARE.md` records the firmware strings already known.
 | What is the maximum kernel partition size this firmware accepts? | a 34 MB `Image` plus a DTB must fit in 64 MiB | `cgpt show /dev/mmcblk0` |
 | Is the boot path `vboot2` or `vboot1`? | changes the signing step | `crossystem` output |
 
-None of these are answered by anything in this repository. They are answered on
-the board, by the commands above, and the answers belong in a new
-`docs/REPORT-PHASE6.md` once you have them.
+None of these are answered by anything in this repository. They must be
+measured on the board with the commands above; record the results in the
+[hardware audit](HARDWARE-AUDIT.md) when available.
 
 ---
 
@@ -185,7 +185,7 @@ against the same criteria.
 | 6. physical boot | the stick booted postmarketOS on a CM1406 | **NOT TESTED. NOT CLAIMED.** |
 
 Rungs 3–6 above are all attempts at level 6. Levels 1–5 were established by
-tests, against fixtures, offline; see [`REPORT-PHASE13.md`](REPORT-PHASE13.md).
+tests against fixtures, offline; see the current installer and recovery guides.
 
 The USB installer occupies levels 2–5. It reads the running kernel (2), repacks
 it with the developer subkey (3), validates the FIT's board DTB and five

@@ -9,7 +9,7 @@
 #
 # What is NOT tested here, and cannot be: writing to a real USB stick, booting
 # the result, or whether the firmware accepts the signature. See
-# docs/REPORT-PHASE13.md.
+# docs/EMMC_INSTALLATION.md.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

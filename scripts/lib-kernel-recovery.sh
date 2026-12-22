@@ -8,9 +8,9 @@
 # existed, another only the command, another neither. Everything that repacks a
 # kernel now calls the functions here.
 #
-# The architecture, taken from the reference project (see
-# docs/PHASE12-REFERENCE-AUDIT.md): the kernel is NEVER shipped in this
-# repository and never downloaded. It is read off the running machine, repacked
+# The architecture, taken from the reference project: the kernel is NEVER
+# shipped in this repository and never downloaded. It is read off the running
+# machine, repacked
 # with the developer keys that ship inside ChromeOS, and re-signed. GitHub
 # Actions cannot do this, because the keys and the blob are both on the device.
 #

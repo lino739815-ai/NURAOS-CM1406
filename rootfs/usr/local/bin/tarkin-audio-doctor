@@ -43,7 +43,7 @@
 #
 # Card identity is taken from the machine driver, which is fixed:
 #   name "mt8189_rt5650" (the `model` property), id "mt8189rt5650".
-# See docs/AUDIO.md and docs/PHASE23-REPORT.md.
+# See docs/AUDIO.md.
 set -u
 
 JSON=0

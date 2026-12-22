@@ -115,7 +115,7 @@ fixture comes from the external source, never from our code.
 ### W7 — Documentation of results *(phase 8)*
 
 The phase-6 rule applies unchanged: a result without its log is not a result.
-`docs/REPORT-PHASE8.md` must contain the command, its output and the date for
+the maintained boot documentation must contain the command, its output and the date for
 every claim, and must keep the "nothing was tested" statement wherever it is
 still true.
 

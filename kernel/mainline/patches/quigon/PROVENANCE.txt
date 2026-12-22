@@ -133,4 +133,4 @@ mainline-mt8189-vdec-working.patch              528c7d8328588368cc00beea55fbe40f
 # NOT PROVEN: that this stack decodes on a CM1406. The reference port measured
 # it on a Lenovo Slim 3 Chromebook (same SoC, same baseboard family) and the
 # four patches are theirs unchanged. Nothing in this project has built this
-# stack, booted this kernel, or decoded a frame. See docs/PHASE22-REPORT.md.
+# stack, booted this kernel, or decoded a frame. See docs/HARDWARE-VIDEO-DECODING.md.

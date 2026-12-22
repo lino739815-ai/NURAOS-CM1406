@@ -7,7 +7,7 @@
 > Linux v6.19**; this project's pinned base (linux-next `next-20261008`) is later
 > than that, so **no kernel patch is needed for audio at all**. What was missing
 > was the device tree, and three of its nodes were on the wrong I2C buses.
-> `docs/PHASE23-REPORT.md` has the evidence and the corrections.
+> This page is the maintained reference for the current audio design and its evidence.
 
 ## 1. What the hardware is
 

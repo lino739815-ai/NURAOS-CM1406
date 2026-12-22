@@ -19,7 +19,7 @@
 # output is checked against vboot's fixture by test-phase11-vboot.sh. So a test
 # that builds on this library tests the pipeline's logic and the format's
 # self-consistency -- never that a Chromebook's firmware would accept the
-# signature. See docs/REPORT-PHASE13.md.
+# signature. See the installer tests and current installation documentation.
 # shellcheck shell=bash
 
 ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
