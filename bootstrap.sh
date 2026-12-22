@@ -1,12 +1,12 @@
 #!/bin/bash
 # bootstrap.sh - get the installer onto a Chromebook that has nothing but ChromeOS.
 #
-#   bash bootstrap.sh                 use the pinned revision in this file
-#   bash bootstrap.sh --revision SHA  use another commit (still verified)
-#   bash bootstrap.sh --sha256 H      also require the archive to hash to H
-#   bash bootstrap.sh --from FILE     use an archive already on this machine
-#   bash bootstrap.sh --keep          leave the unpacked tree for inspection
-#   bash bootstrap.sh --               everything after -- goes to the installer
+#   sudo bash bootstrap.sh                 use the pinned revision in this file
+#   sudo bash bootstrap.sh --revision SHA  use another commit (still verified)
+#   sudo bash bootstrap.sh --sha256 H      also require the archive to hash to H
+#   sudo bash bootstrap.sh --from FILE     use an archive already on this machine
+#   sudo bash bootstrap.sh --keep          leave the unpacked tree for inspection
+#   sudo bash bootstrap.sh --              everything after -- goes to the installer
 #
 # This exists because of one honest gap in phase 19: the guide told the person
 # holding the Chromebook to `git clone` the project if it was not already there,
@@ -35,10 +35,10 @@
 #   did.
 set -uo pipefail
 
-REPO_SLUG="lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189"
-REPO_NAME="postmarketOS-sur-Google-Tarkin-CM1406-MT8189"
+REPO_SLUG="lino739815-ai/NURAOS-CM1406"
+REPO_NAME="NURAOS-CM1406"
 # The revision installed when no --revision is given. Bump it deliberately.
-PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-1a880f9}"
+PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-852f3e2faa3f9f0e481c7b1b51cac808ee4ca7cf}"
 # Overridable so the tests can point at a local file:// or a fixture server.
 BOOTSTRAP_BASE="${TARKIN_BOOTSTRAP_BASE_URL:-https://codeload.github.com/$REPO_SLUG/tar.gz}"
 
@@ -157,11 +157,11 @@ main() {
 
     The way forward that does not need a download tool here:
       1. In Chrome, open
-         https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189/archive/<revision>.tar.gz
+         https://github.com/lino739815-ai/NURAOS-CM1406/archive/<revision>.tar.gz
          and let it save the file (it is about 850 kB).
       2. Put it on the USB stick, or leave it in ~/Downloads.
       3. Run, from wherever bootstrap.sh was obtained:
-             bash bootstrap.sh --from ~/Downloads/archive.tar.gz
+             sudo bash bootstrap.sh --from ~/Downloads/archive.tar.gz
          A local archive goes through exactly the same checks as a downloaded
          one: same layout check, same revision check, same required files.
 

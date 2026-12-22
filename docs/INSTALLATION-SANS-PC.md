@@ -31,28 +31,20 @@ de développeur qui sont déjà dans ChromeOS** (`/usr/share/vboot/devkeys/`).
 C'est exactement ce que fait le projet de référence, et c'est la seule méthode
 connue pour que cette carte démarre.
 
-## 2. Ce qu'il faut télécharger avant
+## 2. Préparer le point d'entrée
 
-Sur le Chromebook, en mode développeur, connecté au Wi-Fi :
+Sur le Chromebook en mode développeur, téléchargez l'archive source du projet
+avec le navigateur Chrome, puis extrayez-la avec l'application *Files*. Il faut
+que `bootstrap.sh` soit présent dans le dossier extrait avant de lancer la
+commande d'installation. Aucune commande `git` n'est nécessaire.
 
-1. **Rien, en fait.** `bootstrap.sh` télécharge le dépôt lui-même, à la
-   révision épinglée, et le vérifie : c'est la seule commande nécessaire en VT2
-   (voir §5). Aucune étape n'a besoin de `git` sur ChromeOS.
+Il n'est pas nécessaire de récupérer séparément un artefact rootfs dans
+*Actions* : l'installeur télécharge le rootfs Alpine et les paquets pendant
+l'installation. Il faut donc une connexion Internet active sur le Chromebook.
 
-   Si vous préférez relire le code avant de l'exécuter, ou si le Chromebook
-   n'a pas de réseau, prenez l'archive depuis un autre ordinateur
-   (`https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189`
-   → *Code* → *Download ZIP*), posez-la sur la clé USB, puis
-   `bash bootstrap.sh --from <archive>` : les mêmes contrôles de révision
-   s'appliquent.
-2. **Le rootfs** : le fichier `rootfs` du dernier run vert dans *Actions*.
-   Il contient `tarkin-rootfs.tar.gz` et son `.sha256`.
-
-Décompressez le ZIP dans `/usr/local` (c'est le seul endroit inscriptible et
-non chiffré de ChromeOS) :
-
-- ouvrez l'application *Files*, glissez le ZIP dans *Downloads*, puis dans
-  le terminal : `sudo bsdtar -xf ~/Downloads/<le-zip> -C /usr/local`.
+Ouvrez ensuite VT2, connectez-vous comme `chronos`, puis placez-vous dans le
+dossier extrait. La procédure d'installation proprement dite tient dans la
+commande unique de la section 5.
 
 ## 3. Crosh ou VT2 : qui fait quoi
 
@@ -116,7 +108,7 @@ ouverte, ChromeOS ne relit pas sa table de partitions et l'installeur refuse.
 La commande unique, depuis le dossier où se trouve `bootstrap.sh` :
 
 ```sh
-bash bootstrap.sh
+sudo bash bootstrap.sh
 ```
 
 Elle télécharge et vérifie le projet, puis lance l'installeur. Si le projet est

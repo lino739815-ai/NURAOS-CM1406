@@ -66,7 +66,7 @@ test_bootstrap_works_without_git() {
 	# installer.
 	mkdir -p "$TMP/nogit"
 	local arch out
-	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-abcdef123456" "$TMP/a.tar.gz")"
+	arch="$(make_archive "NURAOS-CM1406-abcdef123456" "$TMP/a.tar.gz")"
 	# The stub answers --help the way the real installer does, so this test is
 	# about the bootstrap's own behaviour (does it reach and exec the installer
 	# without git) and not about the installer's argument parsing.
@@ -85,7 +85,7 @@ test_bootstrap_rejects_a_wrong_revision() {
 	# An archive for one commit, asked for as another: the top-level directory
 	# name is the evidence, and it must be believed.
 	local arch out rc
-	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-aaaaaaaaaaaa" "$TMP/b.tar.gz")"
+	arch="$(make_archive "NURAOS-CM1406-aaaaaaaaaaaa" "$TMP/b.tar.gz")"
 	out="$(TARKIN_BOOTSTRAP_ARCHIVE="$arch" bash "$BOOT" --revision bbbbbbbbbbbb -- --help 2>&1)"; rc=$?
 	(( rc != 0 )) || { echo "a mismatched revision was accepted"; return 1; }
 	printf '%s\n' "$out" | grep -qi 'different commit\|not this repository' \
@@ -94,7 +94,7 @@ test_bootstrap_rejects_a_wrong_revision() {
 
 test_bootstrap_rejects_a_corrupt_archive() {
 	local arch out rc
-	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-cccccccccccc" "$TMP/good.tar.gz")"
+	arch="$(make_archive "NURAOS-CM1406-cccccccccccc" "$TMP/good.tar.gz")"
 	head -c 200 "$arch" >"$TMP/trunc.tar.gz"
 	out="$(TARKIN_BOOTSTRAP_ARCHIVE="$TMP/trunc.tar.gz" bash "$BOOT" --revision cccccccccccc -- --help 2>&1)"; rc=$?
 	(( rc != 0 )) || { echo "a truncated archive was accepted"; return 1; }
@@ -104,7 +104,7 @@ test_bootstrap_rejects_a_corrupt_archive() {
 
 test_bootstrap_rejects_a_bad_sha256() {
 	local arch out rc
-	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-dddddddddddd" "$TMP/c.tar.gz")"
+	arch="$(make_archive "NURAOS-CM1406-dddddddddddd" "$TMP/c.tar.gz")"
 	out="$(TARKIN_BOOTSTRAP_ARCHIVE="$arch" bash "$BOOT" --revision dddddddddddd \
 		--sha256 0000000000000000000000000000000000000000000000000000000000000000 \
 		-- --help 2>&1)"; rc=$?
@@ -147,7 +147,7 @@ test_bootstrap_cleans_up_its_temporary_directory() {
 	# Counted before and after, because "it looked clean" is not a measurement.
 	local before after arch
 	before="$(find /tmp -maxdepth 1 -name 'tarkin-bootstrap.*' 2>/dev/null | wc -l)"
-	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-ffffffffffff" "$TMP/d.tar.gz")"
+	arch="$(make_archive "NURAOS-CM1406-ffffffffffff" "$TMP/d.tar.gz")"
 	TARKIN_BOOTSTRAP_ARCHIVE="$arch" bash "$BOOT" --revision ffffffffffff -- --help >/dev/null 2>&1 || true
 	after="$(find /tmp -maxdepth 1 -name 'tarkin-bootstrap.*' 2>/dev/null | wc -l)"
 	(( before == after )) \
@@ -164,9 +164,9 @@ test_bootstrap_refuses_an_incomplete_archive() {
 	# A tarball with the right name but without the installer is not a
 	# repository, and must not reach exec.
 	local dir="$TMP/inc" out rc
-	rm -rf "$dir"; mkdir -p "$dir/postmarketOS-sur-Google-Tarkin-CM1406-MT8189-123456789abc"
-	: >"$dir/postmarketOS-sur-Google-Tarkin-CM1406-MT8189-123456789abc/README.md"
-	(cd "$dir" && tar -czf "$TMP/inc.tar.gz" postmarketOS-sur-Google-Tarkin-CM1406-MT8189-123456789abc)
+	rm -rf "$dir"; mkdir -p "$dir/NURAOS-CM1406-123456789abc"
+	: >"$dir/NURAOS-CM1406-123456789abc/README.md"
+	(cd "$dir" && tar -czf "$TMP/inc.tar.gz" NURAOS-CM1406-123456789abc)
 	out="$(TARKIN_BOOTSTRAP_ARCHIVE="$TMP/inc.tar.gz" bash "$BOOT" --revision 123456789abc -- --help 2>&1)"; rc=$?
 	(( rc != 0 )) || { echo "an archive without the installer was run"; return 1; }
 	printf '%s\n' "$out" | grep -q 'missing:' \
