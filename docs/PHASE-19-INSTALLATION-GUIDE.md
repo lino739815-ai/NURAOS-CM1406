@@ -39,7 +39,7 @@ Tapez `chronos` puis Entrée. Il n'y a pas de mot de passe.
 ### 3. Lancer l'installation — une seule commande
 
 ```
-bash bootstrap.sh
+sudo bash bootstrap.sh
 ```
 
 C'est tout. `bootstrap.sh` télécharge le projet à la révision épinglée,
@@ -54,7 +54,7 @@ Trois garanties, et leurs limites :
   commit : une archive d'un autre commit est refusée ;
 - l'empreinte SHA-256 **n'est pas** imposée par défaut, parce que GitHub
   régénère les octets des archives. Pour l'imposer quand même :
-  `bash bootstrap.sh --sha256 <empreinte>`.
+  `sudo bash bootstrap.sh --sha256 <empreinte>`.
 
 **Si `git` est présent et que le projet est déjà sur la machine**, la commande
 `bash install-usb.sh` fonctionne toujours : le bootstrap n'est pas obligatoire,
@@ -71,11 +71,11 @@ conduites :
   été extrait, rien n'a été lancé ;
 - **pas de réseau du tout sur le Chromebook** : téléchargez l'archive depuis un
   autre ordinateur, mettez-la sur la clé USB, puis :
-  `bash bootstrap.sh --from /chemin/vers/archive.tar.gz`. Le fichier passe par
+  `sudo bash bootstrap.sh --from /chemin/vers/archive.tar.gz`. Le fichier passe par
   exactement les mêmes vérifications (révision, fichiers requis) qu'un
   téléchargement.
 
-Pour voir ce qui a été téléchargé sans être lancé : `bash bootstrap.sh --keep`.
+Pour voir ce qui a été téléchargé sans être lancé : `sudo bash bootstrap.sh --keep`.
 
 ### 4. Choisir la clé USB
 
@@ -295,11 +295,11 @@ garder.
 ## Si le projet n'est pas sur le Chromebook
 
 C'est le cas normal, et ce n'est plus un problème : voir l'étape 3,
-`bash bootstrap.sh`. **`git` n'est pas nécessaire.**
+`sudo bash bootstrap.sh`. **`git` n'est pas nécessaire.**
 
 Si vous préférez récupérer le projet à la main (par exemple pour lire le code
 avant de l'exécuter), téléchargez l'archive du commit voulu depuis un autre
-ordinateur, copiez-la sur la clé, et lancez `bash bootstrap.sh --from ...` : le
+ordinateur, copiez-la sur la clé, et lancez `sudo bash bootstrap.sh --from ...` : le
 contrôle de révision reste fait.
 
 ## Si un bureau ne démarre pas
