@@ -520,6 +520,8 @@ test_stage_from_a_real_tarball() {
     || { echo "the repository overlay was not applied"; return 1; }
   [[ -f "$out/etc/init.d/tarkin-console" ]] || { echo "the console service is missing"; return 1; }
   grep -q '^tarkin:' "$out/etc/passwd" || { echo "the account was not created"; return 1; }
+  grep -qx 'TARKIN_USER=tarkin' "$out/etc/tarkin/console.env" \
+    || { echo "the selected account was not preserved for the desktop session"; return 1; }
   return 0
 }
 

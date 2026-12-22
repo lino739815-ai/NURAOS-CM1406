@@ -9,7 +9,7 @@
 #      exclus par --no-dts), MISSING-DEP (échec dû à un fichier créé par une
 #      série en amont).
 #
-# Si aucun arbre n'est fourni, le test SKIP (code 78).
+# Si aucun arbre n'est fourni, le test SKIP (code 77, convention du runner).
 #
 # Rien ici ne modifie le dépôt : l'arbre est copié dans un répertoire temporaire.
 set -uo pipefail
@@ -32,7 +32,7 @@ if [[ -z "$SRC" || ! -f "$SRC/Makefile" ]]; then
   echo "     TARKIN_ML_SRC=/chemin/vers/linux-next bash $0"
   echo
   echo "== 0 test(s): 0 passed, 0 failed, 1 skipped"
-  exit 78
+  exit 77
 fi
 
 # Vérifier que l'arbre n'est pas déjà patché : chercher des marqueurs MT8189.

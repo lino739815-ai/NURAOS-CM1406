@@ -102,7 +102,7 @@ done < <(grep -rl '@TARKIN_USER@' "$OUT/etc" "$OUT/usr" 2>/dev/null || true)
 
 # Console defaults, in the one file the console service reads.
 mkdir -p "$OUT/etc/tarkin"
-printf 'XKB_DEFAULT_LAYOUT=%s\nTARKIN_SESSION=terminal\n' "$KEYMAP" > "$OUT/etc/tarkin/console.env"
+printf 'XKB_DEFAULT_LAYOUT=%s\nTARKIN_SESSION=terminal\nTARKIN_USER=%s\n' "$KEYMAP" "$USER_NAME" > "$OUT/etc/tarkin/console.env"
 
 # The account the services run as.
 if ! grep -q "^$USER_NAME:" "$OUT/etc/passwd" 2>/dev/null; then
