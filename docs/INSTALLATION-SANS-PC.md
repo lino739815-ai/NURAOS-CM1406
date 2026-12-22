@@ -3,8 +3,8 @@
 Ce document est la procédure complète pour une ASUS Chromebook CM1406
 (Google Tarkin, MT8189) en mode développeur, **sans aucun autre ordinateur**.
 
-Version anglaise et technique : [PHASE12-REFERENCE-AUDIT.md](PHASE12-REFERENCE-AUDIT.md)
-(la procédure de référence et nos écarts) et [PHASE11-VBOOT.md](PHASE11-VBOOT.md)
+Références techniques : [BOOT_COMPATIBILITY.md](BOOT_COMPATIBILITY.md)
+(politique de compatibilité) et [PHASE11-VBOOT.md](PHASE11-VBOOT.md)
 (le format de la partition noyau).
 
 ---

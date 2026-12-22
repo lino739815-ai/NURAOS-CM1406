@@ -45,7 +45,7 @@
 # Exit: 0 levels 1-5 are ok (the interface came up), 1 something is missing (the
 #       reason is printed), 2 bad option, 3 not a CM1406 (report still printed).
 #
-# See docs/WIRELESS.md and docs/PHASE24-REPORT.md.
+# See docs/WIRELESS.md.
 set -u
 
 JSON=0

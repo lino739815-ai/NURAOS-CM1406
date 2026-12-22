@@ -19,7 +19,6 @@ GPU_REPORT="$ROOT/rootfs/usr/local/bin/tarkin-gpu-report"
 GPU_TEST="$ROOT/scripts/device/test-gpu-runtime.sh"
 VID_TEST="$ROOT/scripts/device/test-video-runtime.sh"
 COLLECT="$ROOT/scripts/device/collect-phase18-report.sh"
-AUDIT="$ROOT/docs/PHASE18-AUDIT.md"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -331,13 +330,6 @@ test_removal_is_complete() {
 	return 0
 }
 
-test_audit_is_recorded() {
-	[ -r "$AUDIT" ] || { echo "docs/PHASE18-AUDIT.md is missing"; return 1; }
-	grep -q 'D1' "$AUDIT" || { echo "the audit does not record the exit-code defect"; return 1; }
-	grep -q 'D2' "$AUDIT" || { echo "the audit does not record the link-time Mesa defect"; return 1; }
-	return 0
-}
-
 test_probe_has_no_link_time_egl_dependency() {
 	# The D2 fix, checked where it can be checked offline: the probe source must
 	# not call EGL entry points directly, and the build must not link -lEGL.
@@ -442,7 +434,6 @@ t_run "device scripts run nothing destructive"         test_collector_does_not_t
 t_run "the tools are in the installed rootfs"          test_tools_are_in_the_installed_rootfs
 t_run "nothing experimental runs at boot"              test_nothing_experimental_runs_by_default
 t_run "removal is complete"                            test_removal_is_complete
-t_run "the audit records both defects"                 test_audit_is_recorded
 t_run "rootfs copies match scripts/device"             test_rootfs_copies_match_the_scripts
 t_run "the device front door dispatches"               test_device_front_door_dispatches
 t_run "experimental packages stay opt-in"              test_experimental_packages_are_opt_in_only

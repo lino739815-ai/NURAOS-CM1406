@@ -417,13 +417,10 @@ test_the_installers_are_untouched() {
 }
 
 test_the_docs_carry_the_corrected_fallback_story() {
-	# The phase-20 wording claimed the valhall-jm fallback "sequences the wrong
-	# rails". Upstream fails probe with -EINVAL instead. Both documents must
-	# say so, or the next phase inherits the error.
+	# The valhall-jm fallback must fail probe with -EINVAL rather than claim it
+	# sequences the wrong rails. The current GPU guide is the maintained reference.
 	grep -q 'Incorrect number of power domains' "$ROOT/docs/GPU-PANFROST.md" \
 		|| { echo "GPU-PANFROST.md does not explain the -EINVAL probe failure"; return 1; }
-	grep -q -- '-EINVAL' "$ROOT/docs/PHASE20-REPORT.md" \
-		|| { echo "the phase-20 report still carries the uncorrected claim"; return 1; }
 	! grep -q 'sequences the wrong rails' "$ROOT/docs/GPU-PANFROST.md" \
 		|| { echo "GPU-PANFROST.md still claims the fallback sequences the wrong rails"; return 1; }
 }
