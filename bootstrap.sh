@@ -38,7 +38,7 @@ set -uo pipefail
 REPO_SLUG="lino739815-ai/NURAOS-CM1406"
 REPO_NAME="NURAOS-CM1406"
 # The revision installed when no --revision is given. Bump it deliberately.
-PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-852f3e2faa3f9f0e481c7b1b51cac808ee4ca7cf}"
+PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-ad7658b2f4838d2019030c5442fb5deba714a2c8}"
 # Overridable so the tests can point at a local file:// or a fixture server.
 BOOTSTRAP_BASE="${TARKIN_BOOTSTRAP_BASE_URL:-https://codeload.github.com/$REPO_SLUG/tar.gz}"
 
