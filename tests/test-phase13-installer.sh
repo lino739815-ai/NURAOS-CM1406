@@ -34,11 +34,15 @@ t_run() {
     return 0
   fi
   rm -f "$TMP/.failed"
+  local rc=0
   # Both streams: fail() prints its reason to stdout, and stderr carries the
   # errors from the commands a test runs. Capturing only stderr gave an empty
   # reason for every failure, which is a diagnosis with the diagnosis removed.
-  if "$@" >"$TMP/err" 2>&1 && [[ ! -e "$TMP/.failed" ]]; then
+  "$@" >"$TMP/err" 2>&1 || rc=$?
+  if (( rc == 0 )) && [[ ! -e "$TMP/.failed" ]]; then
     PASS=$((PASS + 1)); printf '  %-56s ok\n' "$name"
+  elif (( rc == 77 )) && [[ ! -e "$TMP/.failed" ]]; then
+    SKIPPED=$((SKIPPED + 1)); printf '  %-56s SKIPPED\n' "$name"
   else
     FAIL=$((FAIL + 1)); printf '  %-56s FAILED\n' "$name"
     sed 's/^/      /' "$TMP/err" | head -14
@@ -339,8 +343,12 @@ run_installer() {
 }
 
 test_installer_refuses_the_emmc_by_name() {
+  # This integration assertion needs a real /dev/mmcblk0 node; fake sysfs is
+  # sufficient for the lower-level policy tests above, but cannot make a
+  # missing host device node exist at the installer's final block-device gate.
+  [[ -b /dev/mmcblk0 ]] || { echo "no internal eMMC block node on this host"; return 77; }
   fake_machine emmc
-  mkdir -p "$FX/bin"
+  install_mock_tools
   local out rc
   out="$(run_installer --dry-run /dev/mmcblk0)"; rc=$?
   (( rc != 0 )) || { fail "an explicit eMMC target was accepted"; return 1; }

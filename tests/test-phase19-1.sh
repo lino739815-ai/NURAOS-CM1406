@@ -92,6 +92,19 @@ test_bootstrap_rejects_a_wrong_revision() {
 		|| { echo "the refusal does not name the mismatch: $out"; return 1; }
 }
 
+test_bootstrap_rejects_an_old_repository_archive_clearly() {
+	local arch out rc
+	arch="$(make_archive "postmarketOS-sur-Google-Tarkin-CM1406-MT8189-aaaaaaaaaaaa" "$TMP/old.tar.gz")"
+	out="$(TARKIN_BOOTSTRAP_ARCHIVE="$arch" bash "$BOOT" --revision aaaaaaaaaaaa -- --help 2>&1)"; rc=$?
+	(( rc != 0 )) || { echo "an archive from the renamed repository was accepted"; return 1; }
+	printf '%s\n' "$out" | grep -q 'belongs to another repository' \
+		|| { echo "the failure does not explain the repository mismatch: $out"; return 1; }
+	printf '%s\n' "$out" | grep -q 'github.com/lino739815-ai/NURAOS-CM1406' \
+		|| { echo "the failure does not name the current download source: $out"; return 1; }
+	! printf '%s\n' "$out" | grep -q '^\[!\]' \
+		|| { echo "the failure left a confusing warning before its summary: $out"; return 1; }
+}
+
 test_bootstrap_rejects_a_corrupt_archive() {
 	local arch out rc
 	arch="$(make_archive "NURAOS-CM1406-cccccccccccc" "$TMP/good.tar.gz")"
@@ -387,6 +400,7 @@ t_run "a branch name is not a revision"                  test_bootstrap_rejects_
 t_run "a commit hash is accepted"                        test_bootstrap_accepts_a_commit_hash
 t_run "the bootstrap needs no git"                       test_bootstrap_works_without_git
 t_run "a wrong revision is refused"                      test_bootstrap_rejects_a_wrong_revision
+t_run "an old-repository archive gets one clear error"   test_bootstrap_rejects_an_old_repository_archive_clearly
 t_run "a corrupt archive is refused"                     test_bootstrap_rejects_a_corrupt_archive
 t_run "a wrong sha256 is refused"                        test_bootstrap_rejects_a_bad_sha256
 t_run "a download failure is named"                      test_bootstrap_reports_a_download_failure

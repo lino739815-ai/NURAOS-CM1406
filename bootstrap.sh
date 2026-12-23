@@ -38,7 +38,7 @@ set -uo pipefail
 REPO_SLUG="lino739815-ai/NURAOS-CM1406"
 REPO_NAME="NURAOS-CM1406"
 # The revision installed when no --revision is given. Bump it deliberately.
-PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-852f3e2faa3f9f0e481c7b1b51cac808ee4ca7cf}"
+PINNED_REVISION="${TARKIN_BOOTSTRAP_REVISION:-ad7658b2f4838d2019030c5442fb5deba714a2c8}"
 # Overridable so the tests can point at a local file:// or a fixture server.
 BOOTSTRAP_BASE="${TARKIN_BOOTSTRAP_BASE_URL:-https://codeload.github.com/$REPO_SLUG/tar.gz}"
 
@@ -47,9 +47,21 @@ EXPECT_SHA=""
 KEEP=0
 INSTALLER_ARGS=()
 
-say()  { printf '%s\n' "$*"; }
-warn() { printf '[!] %s\n' "$*" >&2; }
-die()  { printf '[-] %s\n' "$*" >&2; exit 1; }
+BOOTSTRAP_FAILURE=""
+
+say() { printf '%s\n' "$*"; }
+
+clear_error_screen() {
+  [[ -t 2 ]] || return 0
+  [[ "${TERM:-dumb}" != dumb ]] || return 0
+  printf '\033[2J\033[H' >&2
+}
+
+die() {
+  clear_error_screen
+  printf '\n[ERREUR] %s\n' "$*" >&2
+  exit 1
+}
 
 usage() {
   sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
@@ -106,20 +118,21 @@ check_layout() {
   local dir="$1" rev="$2"
   local tops
   tops="$(cd "$dir" && find . -maxdepth 1 -mindepth 1 | sed 's|^\./||' | sort)"
-  [[ -n "$tops" ]] || { warn "the archive extracted to nothing"; return 1; }
+  BOOTSTRAP_FAILURE=""
+  [[ -n "$tops" ]] || { BOOTSTRAP_FAILURE="the archive extracted to nothing"; return 1; }
   if [[ "$(printf '%s\n' "$tops" | wc -l)" -ne 1 ]]; then
-    warn "the archive has more than one top-level entry: $(printf '%s ' $tops)"
+    BOOTSTRAP_FAILURE="archive has more than one top-level entry: $(printf '%s ' $tops)"
     return 1
   fi
   case "$tops" in
     "$REPO_NAME"*) ;;
-    *) warn "the archive's top-level directory is '$tops', which is not this repository"; return 1 ;;
+    *) BOOTSTRAP_FAILURE="archive folder '$tops' belongs to another repository; expected '$REPO_NAME-<revision>'"; return 1 ;;
   esac
   # GitHub names a commit archive <repo>-<full sha>; the requested revision must
   # appear in it, otherwise the server answered with a different commit.
   case "$tops" in
     *"$rev"*) return 0 ;;
-    *) warn "asked for revision $rev, the archive is '$tops' (a different commit)"; return 1 ;;
+    *) BOOTSTRAP_FAILURE="asked for revision $rev but archive folder is '$tops' (different commit)"; return 1 ;;
   esac
 }
 
@@ -131,7 +144,7 @@ check_required_files() {
     [[ -e "$root/$f" ]] || miss+=("$f")
   done
   if (( ${#miss[@]} )); then
-    warn "the archive is missing: ${miss[*]}"
+    BOOTSTRAP_FAILURE="archive is incomplete; missing: ${miss[*]}"
     return 1
   fi
   return 0
@@ -147,28 +160,7 @@ main() {
     || die "--revision '$REVISION' is not a commit hash. Use the full or short SHA of a commit, not a branch or a tag."
 
   if ! tool="$(pick_downloader)"; then
-    cat >&2 <<'EOM'
-[-] Neither curl nor wget is available, so the project cannot be downloaded.
-
-    This bootstrap has nothing else to fetch with: ChromeOS's own downloader is
-    part of the browser, not a shell command, and reaching it from VT2 would
-    mean driving a logged-in browser session from a script -- which is not
-    something this project will do to your account.
-
-    The way forward that does not need a download tool here:
-      1. In Chrome, open
-         https://github.com/lino739815-ai/NURAOS-CM1406/archive/<revision>.tar.gz
-         and let it save the file (it is about 850 kB).
-      2. Put it on the USB stick, or leave it in ~/Downloads.
-      3. Run, from wherever bootstrap.sh was obtained:
-             sudo bash bootstrap.sh --from ~/Downloads/archive.tar.gz
-         A local archive goes through exactly the same checks as a downloaded
-         one: same layout check, same revision check, same required files.
-
-    If a shell download tool is what you would rather fix, note that installing
-    curl needs curl to fetch it, so it has to come from the browser as well.
-EOM
-    exit 1
+    die "Neither curl nor wget is available. Download the NURAOS-CM1406 source archive in Chrome and retry with: sudo bash bootstrap.sh --from ~/Downloads/NURAOS-CM1406-main.tar.gz"
   fi
 
   tmp="$(mktemp -d /tmp/tarkin-bootstrap.XXXXXX)" || die "cannot create a temporary directory"
@@ -197,18 +189,7 @@ EOM
     rc=0
     download "$url" "$archive" || rc=$?
     if (( rc != 0 )) || [[ ! -s "$archive" ]]; then
-      cat >&2 <<EOM
-[-] the download failed (exit $rc).
-
-    Check, in this order:
-      * is there a network?  curl -sSI https://github.com | head -1
-      * is the revision real? open
-        https://github.com/$REPO_SLUG/commit/$REVISION
-      * is the Wi-Fi captive portal blocking github.com?
-
-    Nothing was extracted, nothing was run. Nothing on this machine changed.
-EOM
-      exit 1
+      die "the download failed (exit $rc). Check network access to github.com and the pinned revision $REVISION. Nothing was extracted or run."
     fi
   fi
 
@@ -239,12 +220,12 @@ EOM
   tar -xzf "$archive" -C "$deflate_dir" || die "extracting the archive failed"
   dir="$deflate_dir/$(cd "$deflate_dir" && find . -maxdepth 1 -mindepth 1 | sed 's|^\./||' | head -1)"
 
-  check_layout "$deflate_dir" "$REVISION" || die "the archive is not the pinned revision. Nothing was run."
+  check_layout "$deflate_dir" "$REVISION" || die "${BOOTSTRAP_FAILURE:-archive validation failed}. Nothing was run; download the ZIP from github.com/lino739815-ai/NURAOS-CM1406 and retry."
   # TARKIN_BOOTSTRAP_ENTRY exists for the tests, which point it at a stub so
   # they can assert what the bootstrap does around the installer. It is
   # unset on a real run, where the entry point is install/install-usb.sh.
   ENTRY="${TARKIN_BOOTSTRAP_ENTRY:-install/install-usb.sh}"
-  check_required_files "$dir" || die "the archive is incomplete. Nothing was run."
+  check_required_files "$dir" || die "${BOOTSTRAP_FAILURE:-archive is incomplete}. Nothing was run; download the ZIP from github.com/lino739815-ai/NURAOS-CM1406 and retry."
 
   # The entry point in the archive is install-usb.sh at the top, and
   # install/install-usb.sh is the real one it forwards to. check_required_files
@@ -256,10 +237,6 @@ EOM
   # exec would skip the cleanup trap. Run it, keep its status, clean up, exit.
   ( cd "$dir" && bash "./$ENTRY" ${INSTALLER_ARGS[@]+"${INSTALLER_ARGS[@]}"} )
   rc=$?
-  if (( rc != 0 )); then
-    say "== the installer exited $rc. Its own messages above say why."
-    say "== Nothing outside this stick was changed by bootstrap.sh."
-  fi
   exit $rc
 }
 

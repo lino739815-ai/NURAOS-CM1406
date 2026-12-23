@@ -46,6 +46,10 @@ TARKIN_LAST_COMMAND=""
 # exit, not the argument passed to exit.
 TARKIN_EXIT_CODE=0
 
+# Set before exit after a fatal error. The EXIT cleanup uses it to keep the
+# final screen to the error plus the minimum recovery/safety information.
+TARKIN_ERROR_PRESENTED=0
+
 # ---------------------------------------------------------------------------
 # Progression display
 # ---------------------------------------------------------------------------
@@ -78,6 +82,17 @@ tarkin_note() {
 # Error display
 # ---------------------------------------------------------------------------
 
+# Clear noisy preflight/command output before showing a fatal error, but only
+# when writing to an interactive terminal. Redirected logs and CI output are
+# never cleared. The optional test-only argument lets the offline suite verify
+# the ANSI sequence without allocating a pseudo-terminal.
+tarkin_clear_error_screen() {
+  local force="${1:-}"
+  [[ -t 2 || "$force" == "--force-test" ]] || return 0
+  [[ "${TERM:-dumb}" != dumb ]] || return 0
+  printf '\033[2J\033[H' >&2
+}
+
 # tarkin_error <phase> <command> <rc> <cause> <action>: show a formatted error
 # and exit. All arguments are optional; missing ones are shown as "?".
 #
@@ -93,6 +108,9 @@ tarkin_error() {
   [[ -n "$cause"   ]] || cause="non specifie"
   [[ -n "$action"  ]] || action="verifier l'etat du systeme et relancer"
 
+  tarkin_clear_error_screen
+  TARKIN_ERROR_PRESENTED=1
+  if [[ "$rc" =~ ^[0-9]+$ ]]; then TARKIN_EXIT_CODE="$rc"; else TARKIN_EXIT_CODE=1; fi
   echo "" >&2
   echo "========================================================================" >&2
   echo "[ERREUR] Echec pendant la phase : $phase" >&2
@@ -111,9 +129,22 @@ tarkin_error() {
 tarkin_fatal() {
   local rc=$?
   [[ $rc -eq 0 ]] && rc=1
+  tarkin_clear_error_screen
+  TARKIN_ERROR_PRESENTED=1
+  TARKIN_EXIT_CODE="$rc"
   echo "[ERREUR] $*" >&2
   echo "Installation arretee (code $rc)." >&2
   TARKIN_EXIT_CODE="$rc"
+  exit "$rc"
+}
+
+# tarkin_abort <rc> <message>: signal equivalent of a fatal error.
+tarkin_abort() {
+  local rc="$1"; shift
+  tarkin_clear_error_screen
+  TARKIN_ERROR_PRESENTED=1
+  TARKIN_EXIT_CODE="$rc"
+  printf '[ERREUR] %s\n' "$*" >&2
   exit "$rc"
 }
 
@@ -137,6 +168,9 @@ tarkin_err_handler() {
   [[ "${TARKIN_IN_ERROR:-0}" -eq 1 ]] && return 0
 
   TARKIN_IN_ERROR=1
+  tarkin_clear_error_screen
+  TARKIN_ERROR_PRESENTED=1
+  TARKIN_EXIT_CODE="$rc"
   echo "" >&2
   echo "========================================================================" >&2
   echo "[ERREUR] Echec pendant la phase : $phase" >&2

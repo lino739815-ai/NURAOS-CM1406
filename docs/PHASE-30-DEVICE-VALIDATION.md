@@ -67,15 +67,18 @@ Chromebook lui-même.
 
 ### Récupérer le projet
 
-Dans ChromeOS (pas forcément VT2), télécharger le ZIP du dépôt depuis GitHub et
-le décompresser :
+Dans ChromeOS (pas forcément VT2), télécharger le ZIP de ce dépôt depuis
+[GitHub](https://github.com/lino739815-ai/NURAOS-CM1406/archive/refs/heads/main.zip)
+et le décompresser :
 
 ```sh
 cd ~/Downloads
-# après avoir téléchargé le ZIP depuis le navigateur :
-unzip postmarketOS-sur-Google-Tarkin-CM1406-MT8189-*.zip
-cd postmarketOS-sur-Google-Tarkin-CM1406-MT8189-*
+unzip NURAOS-CM1406-main.zip
+cd NURAOS-CM1406-main
 ```
+
+Si le bootstrap indique que l'archive vient d'un autre dépôt, arrêtez-vous et
+téléchargez ce ZIP officiel plutôt que de poursuivre avec un ancien dossier.
 
 ### Vérification sans écrire (recommandé avant tout)
 

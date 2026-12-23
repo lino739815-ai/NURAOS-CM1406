@@ -25,21 +25,28 @@ device.
 
 ## 2. Get the project
 
-ChromeOS usually has no `git`. The reliable route is to download the ZIP from
-GitHub in Chrome and unzip it:
+ChromeOS usually has no `git`. Download the ZIP for this repository from
+[github.com/lino739815-ai/NURAOS-CM1406](https://github.com/lino739815-ai/NURAOS-CM1406/archive/refs/heads/main.zip)
+in Chrome and unzip it:
 
 ```sh
 cd ~/Downloads
-# after downloading the ZIP:
-unzip postmarketOS-sur-Google-Tarkin-CM1406-MT8189-*.zip
-cd postmarketOS-sur-Google-Tarkin-CM1406-MT8189-*
+unzip NURAOS-CM1406-main.zip
+cd NURAOS-CM1406-main
 ```
+
+The bootstrap checks the archive's repository name and pinned revision before
+running anything. If it says the archive belongs to another repository, stop:
+remove the old extracted folder and download this ZIP instead. Do not bypass the
+check or continue with an unfamiliar disk target. On a fatal error, bootstrap
+and the installer clear the interactive terminal and leave the concise error
+plus any essential safety/recovery note on screen; redirected CI logs are kept.
 
 If `git` happens to be present, cloning works the same way:
 
 ```sh
-git clone https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189
-cd postmarketOS-sur-Google-Tarkin-CM1406-MT8189
+git clone https://github.com/lino739815-ai/NURAOS-CM1406.git
+cd NURAOS-CM1406
 ```
 
 ## 3. Enter VT2

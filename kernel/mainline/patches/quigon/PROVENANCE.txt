@@ -114,6 +114,14 @@ mainline-mt8189-vdec-working.patch              528c7d8328588368cc00beea55fbe40f
 #   mainline-mt8189-vdec-gce-fixes.patch
 #     mtk-cmdq-mailbox.c (the GCE the decoder's register writes go through),
 #     vdec_vpu_if/ipi_msg for the SCP message path, and a clock fixup.
+#
+# mainline-mt8189-vdec-gce-fixes.patch -- REBASED (one context-only refresh)
+#   torvalds/linux master added `legacy_isa` to struct gce_plat after this
+#   reference patch was cut, breaking the original hunk's adjacent context.
+#   The working copy keeps the same MT8189 change and uses a zero-context
+#   insertion at the unchanged sw_ddr_en field location. This is a context-only
+#   refresh; the original patch and hash remain in reference/, and
+#   mainline-check.sh validates the working copy against the stack.
 #   mainline-mt8189-vcodec-wip.patch
 #     mtk_vcodec_intr, mtk_vcodec_dec_hw, mtk_vcodec_dec_pm, vdec_drv_if: the
 #     interrupt/power plumbing the single-core flow needs.

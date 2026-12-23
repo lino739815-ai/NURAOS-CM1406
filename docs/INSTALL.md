@@ -18,10 +18,10 @@ The installer checks all of this itself before writing anything.
 ## A. From the Chromebook (recommended)
 
 ```sh
-# 1. get the project (browser download of the ZIP works too, git is often absent)
+# 1. get the current project (browser ZIP: https://github.com/lino739815-ai/NURAOS-CM1406/archive/refs/heads/main.zip)
 cd ~/Downloads
-git clone https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189
-cd postmarketOS-sur-Google-Tarkin-CM1406-MT8189
+git clone https://github.com/lino739815-ai/NURAOS-CM1406.git
+cd NURAOS-CM1406
 
 # 2. check everything, change nothing
 sudo bash scripts/preflight-tarkin.sh

@@ -110,6 +110,18 @@ EOF
   grep -q 'cause simulatee' "$TMP/out" || { echo "cause not shown"; return 1; }
   grep -q 'action corrective' "$TMP/out" || { echo "action not shown"; return 1; }
   grep -q 'Installation interrompue' "$TMP/out" || { echo "interruption message missing"; return 1; }
+  [[ "$(<"$TMP/out")" != *$'\033[2J'* ]] \
+    || { echo "redirected output should keep logs rather than clear them"; return 1; }
+}
+
+# ============================ test 1b: terminal clear sequence ==============
+test_error_screen_clear_sequence() {
+  TERM=xterm bash -c 'source "$1"; tarkin_clear_error_screen --force-test' _ \
+    "$ROOT/scripts/lib-error.sh" >"$TMP/out" 2>&1
+  local expected=$'\033[2J\033[H' actual
+  actual="$(cat "$TMP/out")"
+  [[ "$actual" == "$expected" ]] \
+    || { echo "terminal clear sequence was not emitted"; od -An -tx1 "$TMP/out"; return 1; }
 }
 
 # ============================ test 2: return code preserved =================
@@ -267,6 +279,7 @@ echo "== Error display tests (offline, no hardware, no real disk)"
 echo
 
 t_run "1. Error displayed immediately" test_error_displayed_immediately
+t_run "1b. Terminal clears only on a TTY" test_error_screen_clear_sequence
 t_run "2. Return code preserved" test_return_code_preserved
 t_run "3. Phase name shown" test_phase_name_shown
 t_run "4. Stops after critical error" test_stops_after_critical_error

@@ -1,7 +1,7 @@
 # PHASE 29.6 — Validation finale de sécurité du simulateur USB
 
 **Date:** 2026-11-29
-**Dépôt:** https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189
+**Dépôt:** https://github.com/lino739815-ai/NURAOS-CM1406
 **Branche:** `main`
 **SHA audité:** `192058c`
 **Simulateur:** `tests/simulate-phase29-4-usb.sh`
@@ -166,7 +166,7 @@ Le SHA `192058c` sur `main` déclenche le workflow GitHub Actions `.github/workf
 | rootfs (Alpine aarch64) | Construction et validation du rootfs |
 | FIT and USB image | Validation du FIT, assemblage de l'image USB |
 
-Le simulateur n'est pas exécuté dans CI (nécessite sudo et /dev). Les résultats CI sont disponibles sur : https://github.com/lino739815-ai/postmarketOS-sur-Google-Tarkin-CM1406-MT8189/actions
+Le simulateur n'est pas exécuté dans CI (nécessite sudo et /dev). Les résultats CI sont disponibles sur : https://github.com/lino739815-ai/NURAOS-CM1406/actions
 
 ---
 

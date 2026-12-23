@@ -195,6 +195,19 @@ stick_written() {
 
 failure_report() {
   local rc="$1" stages
+  if (( TARKIN_ERROR_PRESENTED )); then
+    echo
+    if stick_written; then
+      echo "[FAILED] The USB stick HAS been written to, partially; it is NOT bootable yet."
+      echo "Keep it connected, then run the same command again to resume the install."
+    else
+      echo "[FAILED] The USB stick has NOT been written to; ChromeOS and eMMC are unchanged."
+    fi
+    if [[ -n "${KERNEL_TMP_DIR:-}" && -s "${KERNEL_TMP_DIR:-}/stock.bin" ]]; then
+      echo "ChromeOS kernel backup: $KERNEL_TMP_DIR/stock.bin (copy it before rebooting)."
+    fi
+    return 0
+  fi
   echo
   echo "=============================== FAILED ==============================="
   echo "Exit code: $rc"
@@ -235,7 +248,11 @@ cleanup() {
   # $? inside the EXIT trap reflects the last command before exit, not the
   # argument passed to exit, so we must use the saved code.
   local rc="${TARKIN_EXIT_CODE:-$?}"
-  restore_sysctl
+  if (( TARKIN_ERROR_PRESENTED )); then
+    restore_sysctl >/dev/null 2>&1
+  else
+    restore_sysctl
+  fi
   for d in tmp dev sys proc; do
     mountpoint -q "$MNT/$d" 2>/dev/null && umount "$MNT/$d" 2>/dev/null || true
   done
@@ -251,7 +268,7 @@ cleanup() {
   fi
   if (( rc != 0 )); then
     failure_report "$rc"
-    if (( RESUMABLE )); then
+    if (( RESUMABLE && ! TARKIN_ERROR_PRESENTED )); then
       cat <<EOF
 
 [-] The install stopped before the end (exit code $rc). What is already done is kept.
@@ -269,8 +286,8 @@ trap tarkin_err_handler ERR
 # as a normal failure: report, keep the recovery copy, tell the user how to
 # restart. ChromeOS closing the VT on a lid close is SIGHUP, and it used to kill
 # the installer silently.
-trap 'echo; echo "[-] Interrupted (signal)." >&2; exit 130' INT
-trap 'echo; echo "[-] Hung up or terminated. The stick may be partially written." >&2; exit 143' TERM HUP
+trap 'tarkin_abort 130 "Installation interrupted."' INT
+trap 'tarkin_abort 143 "Session terminated; the USB stick may be partially written."' TERM HUP
 
 # die: a fatal, user-caused problem. Collected while the target is still being
 # chosen (inside `$(resolve_dev ...)`, a plain exit would leave an empty
