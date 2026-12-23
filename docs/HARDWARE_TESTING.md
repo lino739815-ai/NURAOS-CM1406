@@ -41,7 +41,7 @@ Run this **in ChromeOS, with Developer Mode on**, from a shell (`Ctrl+Alt+T`,
 then `shell`), with the repository available (a USB stick is fine).
 
 ```bash
-cd /path/to/postmarketOS-sur-Google-Tarkin-CM1406-MT8189
+cd /path/to/NURAOS-CM1406
 sh scripts/hardware/inventory.sh
 ```
 
@@ -49,7 +49,7 @@ That prints a human-readable dump. To keep it, and to get machine-readable
 output for the next step:
 
 ```bash
-cd /path/to/postmarketOS-sur-Google-Tarkin-CM1406-MT8189
+cd /path/to/NURAOS-CM1406
 sh scripts/hardware/inventory.sh --out /tmp/tarkin-inventory
 ls -l /tmp/tarkin-inventory
 ```

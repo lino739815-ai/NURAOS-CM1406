@@ -83,8 +83,8 @@ plug in the USB drive, then run this **single installation command**:
 sudo bash bootstrap.sh
 ```
 
-`bootstrap.sh` fetches the pinned NURAOS revision (`852f3e2`), verifies the
-archive layout and required installer files, then starts the installer as root.
+`bootstrap.sh` fetches the pinned NURAOS commit, verifies the archive layout
+and required installer files, then starts the installer as root.
 The installer handles the remaining preparation itself; you do not need to run
 the preflight, kernel extraction, rootfs staging or image-writing scripts by
 hand.
