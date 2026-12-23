@@ -39,17 +39,11 @@ index 04b45c197..7e0a756f1 100644
  
  static const struct mtk_gate_regs ven1_cg_regs = {
 diff --git a/drivers/mailbox/mtk-cmdq-mailbox.c b/drivers/mailbox/mtk-cmdq-mailbox.c
-index e523c84b4..ca04f1f3c 100644
+index f1eb88636..fbfeabd41 100644
 --- a/drivers/mailbox/mtk-cmdq-mailbox.c
 +++ b/drivers/mailbox/mtk-cmdq-mailbox.c
-@@ -98,6 +98,7 @@ struct gce_plat {
- 	dma_addr_t mminfra_offset;
- 	bool control_by_sw;
- 	bool sw_ddr_en;
+@@ -100,0 +101 @@ struct gce_plat {
 +	bool ddr_always_on;
- 	bool gce_vm;
- 	u32 gce_num;
- };
 @@ -396,7 +397,13 @@ static int cmdq_runtime_suspend(struct device *dev)
  {
  	struct cmdq *cmdq = dev_get_drvdata(dev);

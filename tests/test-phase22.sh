@@ -204,6 +204,11 @@ test_the_imports_apply_to_upstream() {
 	grep 'patch failed' "$TMP/e1" 2>/dev/null | grep -v 'drivers/clk/mediatek/' && {
 		echo "a non-clock file no longer applies to upstream master"; return 1
 	}
+	# GCEFIX is the *next* patch in the stack. Apply the hunks from VCODEC
+	# that match upstream first; --reject leaves the expected clock-series
+	# hunks out while preserving files such as mtk-cmdq-mailbox.c for this
+	# ordered applicability check.
+	git -C "$d" apply --reject "$VCODEC" >"$TMP/apply-vcodec.log" 2>&1 || true
 	git -C "$d" apply --check "$GCEFIX" 2>"$TMP/e2" || true
 	grep 'patch failed' "$TMP/e2" 2>/dev/null | grep -v 'clk-mt8189-vcodec.c\|vdec_ipi_msg.h\|vdec_vpu_if.c' && {
 		echo "the gce-fixes patch broke a file it should not touch"; return 1
